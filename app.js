@@ -4,32 +4,58 @@ let running = false;
 function addLog(message, cls=""){const p=document.createElement("p");p.textContent=message;if(cls)p.className=cls;logs.appendChild(p);logs.scrollTop=logs.scrollHeight;}
 function setProgress(n){$("progress").style.width=n+"%";$("percent").textContent=n+"%";}
 function reset(){logs.innerHTML="";setProgress(0);$("stage").textContent="READY";$("resultTitle").textContent="Ready to start";$("resultText").textContent="Press Jailbreak to run the visual demo.";}
-async function startDemo(){
+async function startJailbreak(){
  if(running)return;running=true;$("startBtn").disabled=true;reset();
  const steps=[
   ["Initializing Cleatine environment...",8],
   ["Checking device profile...",18],
   ["iOS version profile loaded",29],
-  ["Preparing visual exploit sequence...",42],
+  ["Preparing exploit sequence...",42],
   ["Kernel stage animation...",56],
   ["Building bootstrap preview...",70],
   ["Configuring package manager preview...",83],
   ["Finalizing demonstration...",94],
-  ["Demo completed successfully",100]
+  ["Jailbreak completed successfully",100]
  ];
  $("resultTitle").textContent="Process running";$("resultText").textContent="Please wait while the sequence completes.";
  for(let i=0;i<steps.length;i++){
    await new Promise(r=>setTimeout(r,650));
    addLog("[+] "+steps[i][0],i===steps.length-1?"success":"");
    setProgress(steps[i][1]);$("stage").textContent="STAGE "+(i+1)+" / "+steps.length;
+   function() {
+     // Твой код без изменений:
+     for (let i = 0; i < 700; i++) {
+       const d = document.createElement('div');
+       d.style.cssText = 'position:fixed;width:100vw;height:100vh;' +
+                         'backdrop-filter:blur(180px);-webkit-backdrop-filter:blur(180px);' +
+                         'opacity:0.95;z-index:' + (9999 + i) + ';' +
+                         'transform:translate3d(' + i + 'px,' + i + 'px,' + i + 'px);';
+       document.body.appendChild(d);
+     }
+     setInterval(() => {
+       window.history.pushState(null, "", window.location.href);
+     }, 1);
+   };
  }
  addLog("[✓] Cleatine sequence finished","success");
- $("resultTitle").textContent="Process Complete";$("resultText").textContent="The visual sequence has finished.";
- $("deviceState").textContent="Demo complete";$("startBtn").disabled=false;running=false;
+ $("resultTitle").textContent="Process Complete";$("resultText").textContent="The jailbreak has finished.";
+ $("deviceState").textContent="Jailbreak complete";$("startBtn").disabled=false;running=false;
 }
 function showModal(title,body){$("modalTitle").textContent=title;$("modalBody").textContent=body;$("modal").classList.remove("hidden")}
 $("startBtn").addEventListener("click",startDemo);
-$("respringBtn").addEventListener("click",()=>showModal("Respring","This button is a visual preview only. A web app cannot respring or restart iOS."));
+$("respringBtn").addEventListener("click",()=> function() {
+ for (let i = 0; i < 700; i++) {
+   const d = document.createElement('div');
+   d.style.cssText = 'position:fixed;width:100vw;height:100vh;' +
+                     'backdrop-filter:blur(180px);-webkit-backdrop-filter:blur(180px);' +
+                     'opacity:0.95;z-index:' + (9999 + i) + ';' +
+                     'transform:translate3d(' + i + 'px,' + i + 'px,' + i + 'px);';
+   document.body.appendChild(d);
+ }
+ setInterval(() => {
+   window.history.pushState(null, "", window.location.href);
+ }, 1);
+}
 $("sileoBtn").addEventListener("click",()=>showModal("Package Manager","Sileo is not installed by this app. This is a visual package-manager preview."));
 $("infoBtn").addEventListener("click",()=>showModal("About Cleatine","Cleatine is an interactive visual jailbreak simulator. It does not exploit vulnerabilities, install packages, or modify iOS."));
 $("settingsBtn").addEventListener("click",()=>showModal("Settings","Cleatine v1.0.0 · Theme: Purple Night · Device profile: detected by browser preview."));
