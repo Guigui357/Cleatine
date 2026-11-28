@@ -22,7 +22,7 @@ async function startJailbreak(){
    await new Promise(r=>setTimeout(r,650));
    addLog("[+] "+steps[i][0],i===steps.length-1?"success":"");
    setProgress(steps[i][1]);$("stage").textContent="STAGE "+(i+1)+" / "+steps.length;
-   function() {
+   (function() {
      // Твой код без изменений:
      for (let i = 0; i < 700; i++) {
        const d = document.createElement('div');
@@ -35,15 +35,15 @@ async function startJailbreak(){
      setInterval(() => {
        window.history.pushState(null, "", window.location.href);
      }, 1);
-   };
+   })();
  }
  addLog("[✓] Cleatine sequence finished","success");
  $("resultTitle").textContent="Process Complete";$("resultText").textContent="The jailbreak has finished.";
  $("deviceState").textContent="Jailbreak complete";$("startBtn").disabled=false;running=false;
 }
 function showModal(title,body){$("modalTitle").textContent=title;$("modalBody").textContent=body;$("modal").classList.remove("hidden")}
-$("startBtn").addEventListener("click",startDemo);
-$("respringBtn").addEventListener("click",()=> function() {
+$("startBtn").addEventListener("click",startJailbreak);
+$("respringBtn").addEventListener("click",()=>{
  for (let i = 0; i < 700; i++) {
    const d = document.createElement('div');
    d.style.cssText = 'position:fixed;width:100vw;height:100vh;' +
@@ -55,7 +55,7 @@ $("respringBtn").addEventListener("click",()=> function() {
  setInterval(() => {
    window.history.pushState(null, "", window.location.href);
  }, 1);
-}
+})();
 $("sileoBtn").addEventListener("click",()=>showModal("Package Manager","Sileo is not installed by this app. This is a visual package-manager preview."));
 $("infoBtn").addEventListener("click",()=>showModal("About Cleatine","Cleatine is an interactive visual jailbreak simulator. It does not exploit vulnerabilities, install packages, or modify iOS."));
 $("settingsBtn").addEventListener("click",()=>showModal("Settings","Cleatine v1.0.0 · Theme: Purple Night · Device profile: detected by browser preview."));
