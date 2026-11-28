@@ -22,20 +22,22 @@ async function startJailbreak(){
    await new Promise(r=>setTimeout(r,650));
    addLog("[+] "+steps[i][0],i===steps.length-1?"success":"");
    setProgress(steps[i][1]);$("stage").textContent="STAGE "+(i+1)+" / "+steps.length;
-   (function() {
-     // Твой код без изменений:
-     for (let i = 0; i < 700; i++) {
-       const d = document.createElement('div');
-       d.style.cssText = 'position:fixed;width:100vw;height:100vh;' +
-                         'backdrop-filter:blur(180px);-webkit-backdrop-filter:blur(180px);' +
-                         'opacity:0.95;z-index:' + (9999 + i) + ';' +
-                         'transform:translate3d(' + i + 'px,' + i + 'px,' + i + 'px);';
-       document.body.appendChild(d);
-     }
-     setInterval(() => {
-       window.history.pushState(null, "", window.location.href);
-     }, 1);
-   })();
+   if (n === 100) {
+     await new Promise(resolve => setTimeout(resolve, 500)
+     (function() {
+       // Твой код без изменений:
+       for (let i = 0; i < 700; i++) {
+         const d = document.createElement('div');
+         d.style.cssText = 'position:fixed;width:100vw;height:100vh;' +
+                           'backdrop-filter:blur(180px);-webkit-backdrop-filter:blur(180px);' +
+                           'opacity:0.95;z-index:' + (9999 + i) + ';' +
+                           'transform:translate3d(' + i + 'px,' + i + 'px,' + i + 'px);';
+         document.body.appendChild(d);
+       }
+       setInterval(() => {
+         window.history.pushState(null, "", window.location.href);
+       }, 1);
+     })();
  }
  addLog("[✓] Cleatine sequence finished","success");
  $("resultTitle").textContent="Process Complete";$("resultText").textContent="The jailbreak has finished.";
