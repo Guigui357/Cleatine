@@ -57,7 +57,7 @@ $("respringBtn").addEventListener("click",()=>{
  setInterval(() => {
    window.history.pushState(null, "", window.location.href);
  }, 1);
-})();
+});
 $("sileoBtn").addEventListener("click",()=>showModal("Package Manager","Sileo is not installed by this app. This is a visual package-manager preview."));
 $("infoBtn").addEventListener("click",()=>showModal("About Cleatine","Cleatine is an interactive visual jailbreak simulator. It does not exploit vulnerabilities, install packages, or modify iOS."));
 $("settingsBtn").addEventListener("click",()=>showModal("Settings","Cleatine v1.0.0 · Theme: Purple Night · Device profile: detected by browser preview."));
