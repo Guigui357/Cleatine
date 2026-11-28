@@ -14,7 +14,7 @@ async function startJailbreak(){
   ["Kernel stage animation...",56],
   ["Building bootstrap preview...",70],
   ["Configuring package manager preview...",83],
-  ["Finalizing demonstration...",94],
+  ["Finalizing the jailbreak...",94],
   ["Jailbreak completed successfully",100]
  ];
  $("resultTitle").textContent="Process running";$("resultText").textContent="Please wait while the sequence completes.";
