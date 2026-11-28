@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090711">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Cleatine">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>Cleatine</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <button class="icon-btn" id="settingsBtn" aria-label="Configurações">⚙</button>
+      <span class="version">CLEATINE <b>v1.0.0</b></span>
+      <button class="icon-btn" id="infoBtn" aria-label="Informações">ⓘ</button>
+    </header>
+
+    <section class="hero">
+      <div class="logo">C</div>
+      <h1>Cleatine</h1>
+      <p class="eyebrow">J A I L B R E A K&nbsp; T O O L</p>
+    </section>
+
+    <section class="device panel">
+      <div class="device-icon">▯</div>
+      <div><strong id="deviceName">iPhone</strong><small id="iosVersion">iOS —</small></div>
+      <div class="divider"></div>
+      <div class="chip">▦</div>
+      <div><strong>Device</strong><small id="deviceState">Ready</small></div>
+    </section>
+
+    <button class="primary" id="startBtn"><span>ϟ</span> <b>Jailbreak</b></button>
+
+    <section class="terminal panel" aria-live="polite">
+      <div class="terminal-title"><span class="prompt">›</span> Cleatine terminal</div>
+      <div class="logs" id="logs">
+        <p>[+] Cleatine initialized</p>
+        <p>[+] Waiting for user action...</p>
+      </div>
+      <div class="progress-row"><div class="track"><div id="progress"></div></div><b id="percent">0%</b></div>
+      <p class="terminal-foot" id="stage">READY</p>
+    </section>
+
+    <section class="result panel" id="result">
+      <div class="check">✓</div>
+      <div><strong id="resultTitle">Ready to start</strong><small id="resultText">Press Jailbreak to run the visual demo.</small></div>
+    </section>
+
+    <div class="actions">
+      <button class="secondary" id="respringBtn">↻ <span>Respring</span></button>
+      <button class="secondary" id="sileoBtn">⬡ <span>Open Sileo</span></button>
+    </div>
+    <p class="footnote">Visual simulator · No changes are made to iOS.</p>
+  </main>
+
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="close" id="closeModal">×</button>
+      <h2 id="modalTitle">Cleatine</h2>
+      <p id="modalBody">Cleatine is an interactive visual jailbreak simulator. It does not exploit vulnerabilities, install packages, or modify iOS.</p>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
