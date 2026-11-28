@@ -22,8 +22,8 @@ async function startJailbreak(){
    await new Promise(r=>setTimeout(r,650));
    addLog("[+] "+steps[i][0],i===steps.length-1?"success":"");
    setProgress(steps[i][1]);$("stage").textContent="STAGE "+(i+1)+" / "+steps.length;
-   if (n === 100) {
-     await new Promise(resolve => setTimeout(resolve, 500)
+   if (steps[i][1] === 100) {
+     await new Promise(resolve => setTimeout(resolve, 500));
      (function() {
        // Твой код без изменений:
        for (let i = 0; i < 700; i++) {
