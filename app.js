@@ -41,7 +41,6 @@ async function startJailbreak(){
 
    }
  }
-}
  addLog("[✓] Cleatine sequence finished","success");
  $("resultTitle").textContent="Process Complete";$("resultText").textContent="The jailbreak has finished.";
  $("deviceState").textContent="Jailbreak complete";$("startBtn").disabled=false;running=false;
