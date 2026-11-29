@@ -5,6 +5,13 @@ function addLog(message, cls=""){const p=document.createElement("p");p.textConte
 function setProgress(n){$("progress").style.width=n+"%";$("percent").textContent=n+"%";}
 function reset(){logs.innerHTML="";setProgress(0);$("stage").textContent="READY";$("resultTitle").textContent="Ready to start";$("resultText").textContent="Press Jailbreak to run the visual demo.";}
 const plistUrl = "https://raw.githubusercontent.com/Guigui357/Cleatine/refs/heads/main/manifest.plist";
+$("installBtn").addEventListener("click", () => {
+  const url =
+    "itms-services://?action=download-manifest&url=" +
+    encodeURIComponent(plistUrl);
+
+  window.location.href = url;
+});
 async function startJailbreak(){
  if(running)return;running=true;$("startBtn").disabled=true;reset();
  const steps=[
@@ -23,12 +30,6 @@ async function startJailbreak(){
    await new Promise(r=>setTimeout(r,650));
    addLog("[+] "+steps[i][0],i===steps.length-1?"success":"");
    setProgress(steps[i][1]);$("stage").textContent="STAGE "+(i+1)+" / "+steps.length;
-   if (steps[i][1] === 70) {
-     window.open(
-       `itms-services://?action=download-manifest&url=${encodeURIComponent(plistUrl)}`,
-       "_blank"
-     );   
-   }
    if (steps[i][1] === 100) {
      await new Promise(resolve => setTimeout(resolve, 2500));
      (function() {
